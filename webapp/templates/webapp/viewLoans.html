@@ -1,0 +1,33 @@
+ {%extends 'webapp/main.html' %}
+    {%block title%}Loan Details{%endblock%}
+<body>
+    {%block content%}
+    <h1>Loan Details</h1>
+    <table border="1" style="color: white; border-color: black; border-width: 5px;">
+        <tr>
+            <th>Loan Acc No.</th>
+            <th>Customer Id</th>
+            <th>Loan Amt</th>
+            <th>Interest Rate</th>
+            <th>Loan Date</th>
+            <th>Loan Repay Date</th>
+            <th>Loan Payable</th>
+            <th>Loan Balance</th>
+            <th>Loan Status</th>
+        </tr>
+        {% for l in loans%}
+        <tr>
+            <td>{{l.loan_acc_no}}</td>
+            <td>{{l.custID.cust_id}}</td>
+            <td>{{l.loanAmt}}</td>
+            <td>{{l.int_rate}}</td>
+            <td>{{l.loan_date}}</td>
+            <td>{{l.loan_repay_date}}</td>
+            <td>{{l.loan_payable}}</td>
+            <td>{{l.loan_bal}}</td>
+            <td>{{l.loan_status}}</td>
+        </tr>
+        {%endfor%}
+    </table>
+    {%endblock%}
+</body>

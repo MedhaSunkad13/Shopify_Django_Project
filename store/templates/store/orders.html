@@ -1,0 +1,18 @@
+{%extends 'store/base.html'%}
+{%block title%}Customer Orders{%endblock%}
+
+{%load static%}
+{%block content%}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <form action="{% url 'save_orders' %}" method="POST">
+                {%csrf_token%}
+                <button type="submit" class="btn btn-success">Confirm Order</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{%endblock%}

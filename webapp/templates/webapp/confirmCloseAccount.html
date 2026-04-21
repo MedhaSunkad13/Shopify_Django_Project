@@ -1,0 +1,33 @@
+    {%extends 'webapp/main.html'%}
+    {%block title%} Confirm Closing Account{%endblock%}
+  <body>
+    {%block content%}
+    <h1>Confirm Close Account</h1>
+    <form action="{% url 'confirmClosing' %}" method="POST">
+    {% csrf_token %}
+
+      <table border="1" style="color: white; border-color: black; border-width: 5px;">
+        <tr>
+            <td>Account No.: </td>
+            <td><input type="number" name="acc_no" value="{{accounts.acc_Id}}" readonly/></td>
+        </tr>
+
+        <tr>
+          <td>Name:</td>
+          <td><input type="text" name="name" value="{{accounts.customer.fullName}}" readonly/></td>
+        </tr>
+
+        <tr>
+          <td>Balance: </td>
+          <td><input type="number" name="balance" value="{{accounts.balance}}" readonly/></td>
+        </tr>
+
+        <tr>
+          <td colspan="2" align="center"><input type="submit" value="Close"/></td>
+        </tr>
+
+      </table>
+
+    </form>
+    {%endblock%}
+  </body>

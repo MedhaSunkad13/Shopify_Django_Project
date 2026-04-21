@@ -1,0 +1,38 @@
+{% extends 'webapp/main.html' %} {% block title %}Search Account{% endblock %}
+{% block content %}
+<h1>Account Details</h1>
+
+<form action="{% url 'searchAccount' %}" method="GET">
+  {% csrf_token %} Enter account id:
+  <input type="number" name="query" required />
+  <input type="submit" value="Search" />
+</form>
+
+{% if accounts %}
+<h3>Search result for id "{{ query }}"</h3>
+
+<table border="1" style="color: white; border-color: black; border-width: 5px;">
+  <tr>
+    <th>Account Id</th>
+    <th>Customer Name</th>
+    <th>Account Type</th>
+    <th>Balance</th>
+    <th>Date Opened</th>
+    <th>Status</th>
+  </tr>
+
+  {% for acc in accounts %}
+  <tr>
+    <td>{{ acc.acc_Id }}</td>
+    <td>{{ acc.customer.fullName }}</td>
+    <td>{{ acc.accType }}</td>
+    <td>{{ acc.balance }}</td>
+    <td>{{ acc.date_opened }}</td>
+    <td>{{ acc.status }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<br />
+
+{% endif %} {% endblock %}

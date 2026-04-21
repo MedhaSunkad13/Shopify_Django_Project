@@ -1,0 +1,49 @@
+{%extends 'webapp/main.html'%} {%block title%}Taking Loan{%endblock%}
+
+<body>
+  {%block content%}
+  <h1>Taking Loan</h1>
+  <form action="{%url 'applyLoan' %}" method="POST">
+    {%csrf_token%}
+    <table border="1" style="color: white; border-color: black; border-width: 5px;">
+      <tr>
+        <td>Customer Id with name</td>
+        <td>
+          <select name="customer_id">
+            <option value="">--Select Customer--</option>
+            {%for c in cust%}
+            <option value="{{c.cust_id}}">
+              {{c.cust_id}} - {{c.fullName}}
+            </option>
+            {%endfor%}
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td>Loan Amount:</td>
+        <td><input type="number" name="loanAmt" required /></td>
+      </tr>
+      <tr>
+        <td>Interest Rate:</td>
+        <td><input type="number" name="int_rate" step="0.01" required /></td>
+      </tr>
+      <tr>
+        <td>Duration (months):</td>
+        <td><input type="number" name="duration" required /></td>
+      </tr>
+      <!-- <tr>
+        <td>Loan Status:</td>
+        <td>
+          <input type="radio" name="status" value="Active" required /> ACTIVE
+          <input type="radio" name="status" value="Closed" /> CLOSED
+        </td>
+      </tr> -->
+      <tr>
+        <td colspan="2" align="center">
+          <input type="submit" value="Apply for Loan" />
+        </td>
+      </tr>
+    </table>
+  </form>
+  {%endblock%}
+</body>

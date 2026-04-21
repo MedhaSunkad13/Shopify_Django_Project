@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Person Information</title>
+</head>
+<body>
+    <form method="POST" action="/webapp/processPersonInfo/">
+        {%csrf_token%}
+        <table>
+            <tr>
+                <td>Name: </td>
+                <td><input type="text" name="name" required autofocus></td>
+            </tr>
+
+            <tr>
+                <td>Email:</td>
+                <td><input type="email" name="email" required></td>
+            </tr>
+
+            <tr>
+                <td>Phone No.</td>
+                <td><input type="number" name="number"></td>
+            </tr>
+            <tr>
+                <td><input type="submit"></td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>

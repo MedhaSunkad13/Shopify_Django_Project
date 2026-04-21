@@ -1,0 +1,39 @@
+{%extends 'webapp/main.html' %}
+{%block title%}Loan Transactions{%endblock%}
+  <body>
+    {%block content%}
+    <h1>Make Loan Transactions</h1>
+    <form method="POST" action="{% url 'repayLoan' %}">
+      {%csrf_token%}
+      <table border="1" style="color: white; border-color: black; border-width: 5px;">
+        <tr>
+          <td>Loan Account No.:</td>
+          <td>
+            <select name="loan_acc_no">
+              <option value="">--Select Loan Account No.--</option>
+              {%for l in loans%}
+              <option value="{{l.loan_acc_no}}">{{l.loan_acc_no}}</option>
+              {%endfor%}
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>Repayment Amount:</td>
+          <td><input type="number" name="repay" required /></td>
+        </tr>
+        <tr>
+          <td>Payment Mode:</td>
+          <td>
+            <input type="radio" name="mode" value="Cash" required /> CASH
+            <input type="radio" name="mode" value="Cheque" /> CHEQUE
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2" align="center" a>
+            <input type="submit" value="Repay Amount" />
+          </td>
+        </tr>
+      </table>
+    </form>
+    {%endblock%}
+  </body>

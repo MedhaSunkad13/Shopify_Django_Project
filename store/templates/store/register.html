@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Customer Registration</title>
+    <!-- Link Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="bg-light">
+    <div>
+        {% if error %}
+        <p style="color:red;">{{ error }}</p>
+        {% endif %}
+    </div>
+
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header text-center">
+                        <h3>Create Your Account</h3>
+                    </div>
+                    <div class="card-body">
+                        <form action="{% url 'register' %}" method="POST" class="row g-3 needs-validation" novalidate>
+                            {% csrf_token %}
+
+                            <div class="mb-3">
+                                <label for="username" class="form-label"><i class="fa-solid fa-circle-user"></i> Username:</label>
+                                <input type="text" name="username" id="username" placeholder="Enter your username"
+                                    class="form-control" required autofocus />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="password" class="form-label"><i class="fa-solid fa-lock"></i> Password:</label>
+                                <input type="password" name="password" id="password" placeholder="Enter your password"
+                                    class="form-control" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="name" class="form-label"><i class="fa-regular fa-id-card"></i> Full Name:</label>
+                                <input type="text" name="name" id="name" placeholder="Enter your fullname"
+                                    class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label"><i class="fa-solid fa-envelope"></i> Email Id:</label>
+                                <input type="email" name="email" id="email" placeholder="Enter your email"
+                                    class="form-control" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <lable for="address" class="form-label"><i class="fa-solid fa-house"></i> Address:</lable>
+                                <input type="text" name="address" id="address" placeholder="Enter your address"
+                                    class="form-control" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="city" class="form-label"><i class="fa-solid fa-location-dot"></i> City:</label>
+                                <input type="text" name="city" id="city" placeholder="Enter your city"
+                                    class="form-control" required />
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="pin" class="form-label"><i class="fa-solid fa-map-pin"></i> Pincode:</label>
+                                <input type="number" name="pin" id="pin" placeholder="Enter your pincode"
+                                    class="form-control" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="phone" class="form-label"><i class="fa-solid fa-phone"></i> Phone:</label>
+                                <input type="tel" name="phone" id="phone" placeholder="Enter your phone No."
+                                    class="form-control" required />
+                            </div>
+
+                            <div class="d-grid mb-3">
+                                <button class="btn btn-primary" type="submit">Register</button>
+                            </div>
+                        </form>
+
+                        <div class="text-center">
+                            <p class="mb-0">
+                                Already have an account?
+                                <a href="{% url 'login_view' %}" class="btn btn-link">Login here</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+
+</html>

@@ -1,0 +1,44 @@
+{% extends 'store/base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4 fw-bold">Admin Dashboard</h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card shadow border-0 text-center p-3 bg-dark text-white">
+                <div class="card-body">
+                    <h5 class="card-title"> Total Customers</h5>
+                    <h2 class="fw-bold">{{ total_customers }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow border-0 text-center p-3 bg-success text-white">
+                <div class="card-body">
+                      <h5 class="card-title"> Total Sales</h5>
+                      <h2 class="fw-bold">{{ total_sales }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow border-0 text-center p-3 bg-warning text-dark">
+                <div class="card-body">
+                    <h5 class="card-title">Total Amount</h5>
+                    <h2 class="fw-bold">₹ {{ total_amount }}</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

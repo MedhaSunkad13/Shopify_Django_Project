@@ -1,0 +1,29 @@
+{% extends 'webapp/main.html' %} 
+{%block title%}Customer Details{%endblock%}
+{%block content%}
+
+<h1>Details of Customer</h1>
+<table border="1" style="color: white; border-color: black; border-width: 5px;">
+  <tr>
+    <th>Customer Id</th>
+    <th>Full Name</th>
+    <th>Email</th>
+    <th>City</th>
+    <th>Country</th>
+    <th>Phone</th>
+    <th>Date</th>
+  </tr>
+
+  {% for c in customers %}
+  <tr>
+    <td>{{c.cust_id}}</td>
+    <td>{{c.fullName}}</td>
+    <td>{{c.email}}</td>
+    <td>{{c.city}}</td>
+    <td>{{c.country}}</td>
+    <td>{{c.phone}}</td>
+    <td>{{c.date}}</td>
+  </tr>
+  {% endfor %}
+</table>
+{%endblock%}

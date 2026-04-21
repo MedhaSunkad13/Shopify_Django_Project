@@ -1,0 +1,29 @@
+{% extends 'webapp/root.html' %} 
+{% block title %} Select Course {% endblock %}
+{% block content %}
+
+<table>
+  <form action="{% url 'select_course' %}" method="POST">
+    {% csrf_token %}
+
+    <tr>
+      <td>Select Course</td>
+      <td>
+        <select name="course" required>
+          <option value="">--Select Course--</option>
+          <option value="Python">Python</option>
+          <option value="Java">Java</option>
+          <option value="Data Science">Data Science</option>
+          <option value="ML">Machine Learning</option>
+          <option value="AI">Artificial Intelligence</option>
+        </select>
+      </td>
+    </tr>
+
+    <tr>
+      <td><input type="submit" value="Submit" /></td>
+    </tr>
+  </form>
+</table>
+
+{% endblock %}

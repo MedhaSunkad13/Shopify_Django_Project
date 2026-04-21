@@ -1,0 +1,63 @@
+{%extends 'store/base.html'%}
+{%block title%}Customer Order Details{%endblock%}
+{%load static%}
+
+{%block content%}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <h3 class="text-center mb-3">Order Details</h3>
+        <div class="table-responsive">
+            <table class="table table-sm table-secondary table-bordered border-dark">
+                <thead class="table-primary table-bordered border-dark">
+                    <tr>
+                        <th scope="col">Detail Id</th>
+                        <th scope="col">Order Id</th>
+                        <th scope="col">Product Name</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Quantity</th>
+                        <th scope="col">Amount</th>
+                        <th scope="col">Action</th>
+                        <th scope="col">Cancel</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for od in order_details %}
+                    <tr>
+                        <td>{{od.detail_id}}</td>
+                        <td>{{od.order_id.order_id}}</td>
+                        <td>{{od.productCode.productName}}</td>
+                        <td>{{od.price}}</td>
+                        <td>{{od.qty}}</td>
+                        <td>{{od.amount}}</td>
+                        <td class="text-center">
+                            {%if od.order_id.payment_status != "Paid" and od.order_id.order_status != "Cancelled"%}
+                            <a href="{% url 'makePayment' od.order_id.order_id %}" class="btn btn-success btn-sm">
+                                Make Payment
+                            </a>
+                            {%endif%}
+                        </td>
+                        <td class="text-center">
+                            <form action="{%url 'cancelOrder' od.order_id.order_id %}" method="POST">
+                                {%csrf_token%}
+                                {%if od.order_id.order_status != "Cancelled" and od.order_id.order_status != "Delivered"%}
+                                <button type="submit" class="btn btn-danger btn-sm"><i class="fa-solid fa-ban"></i>
+                                    Cancel Order</button>
+                                {%else%}
+                                <button type="button" class="btn btn-danger btn-sm" disabled><i
+                                        class="fa-solid fa-ban"></i>
+                                    Cancel Order</button>
+                                {%endif%}
+                            </form>
+                        </td>                       
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <div class="mb-3 text-end">
+                <a href="{% url 'download_pdf' order_id%}" class="btn btn-primary">Download PDF</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{%endblock%}

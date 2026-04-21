@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borrow Records</title>
+</head>
+<body>
+    <h2>Book Issue Records</h2>
+    <table border="1">
+        <tr>
+            <td>Borrow Code</td>
+            <td>Member</td>
+            <td>Book</td>
+            <td>Borrow Date</td>
+            <td>Return Date</td>
+        </tr>
+
+        {%for br in borrow_records%}
+        <tr>
+            <td>{{br.borrowcode}}</td>
+            <td>{{br.member.name }}</td>
+            <td>{{br.book.title }}</td>
+            <td>{{br.borrow_date}}</td>
+            <td>{{br.return_date}}</td>
+        </tr>
+        {%endfor%}
+    </table>
+</body>
+</html>

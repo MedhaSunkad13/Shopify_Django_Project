@@ -1,0 +1,31 @@
+<!-- {% extends 'webapp/studentRegForm.html' %}
+{% block content %} -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Success</title>
+  </head>
+  <body>
+    <h2>Student Details</h2>
+    <ul>
+      {% if studentRegForm.gender == "female" %}
+      <li>Hello! Ms.{{ studentRegForm.name }}</li>
+      {% else %}
+      <li>Hello! Mr.{{ studentRegForm.name }}</li>
+      {% endif %}
+      <li>Your email is {{ studentRegForm.email }}</li>
+      <li>Your branch is {{ studentRegForm.branch }}</li>
+      {% if studentRegForm.hostel == "on" %}
+      <li>You opted for hostel accomodation.</li>
+      {% else %}
+      <li>You have not opted for hostel accomodation.</li>
+      {% endif %}
+    </ul>
+  </body>
+</html>
+
+<!-- {% endblock %} -->
+

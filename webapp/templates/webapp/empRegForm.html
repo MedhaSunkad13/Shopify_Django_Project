@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Form</title>
+  </head>
+  <body>
+    <h1>Enter your Details:</h1>
+    <form action="{% url 'registerEmp' %}" method="POST">
+      {%csrf_token%}
+      <table border="1">
+        <tr>
+          <td>Emp Name:</td>
+          <td><input type="text" name="name" required autofocus/></td>
+        </tr>
+        <tr>
+          <td>Gender:</td>
+          <td>
+            <input type="radio" name="gender" value="Male" required/> Male
+            <input type="radio" name="gender" value="Female" /> Female
+          </td>
+        </tr>
+        <tr>
+          <td>Department:</td>
+          <td>
+            <select name="department" required>
+              <option value="">--Select Department--</option>
+              <option value="IT">IT</option>
+              <option value="HR">HR</option>
+              <option value="Sales">Sales</option>
+              <option value="Finance">Finance</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>Salary:</td>
+          <td><input type="number" name="salary" required/></td>
+        </tr>
+        <tr>
+          <td>Phone No.:</td>
+          <td><input type="number" name="phoneNo" required/></td>
+        </tr>
+        <tr>
+          <td><input type="submit" value="Register" /></td>
+        </tr>
+      </table>
+    </form>
+  </body>
+</html>

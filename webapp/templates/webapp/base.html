@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{%block title%}Django App{%endblock%}</title>
+</head>
+<body>
+
+<!-- <a href="/webapp/home">Home</a> &nbsp;
+<a href="/webapp/about">About</a> &nbsp;
+<a href="/webapp/contact">Contact</a> -->
+
+<a href="{% url 'homepage'%}">Home</a> |
+<a href="{% url 'aboutpage' %}">About</a> |
+<a href="{% url 'contactpage'%}">Contact</a>
+
+<hr/>
+
+{% block content %}
+{% endblock %}
+
+<footer style="margin-top: 30rem;">
+    <hr/>
+    <p>ISCT Dharwad</p>
+</footer>
+</body>
+</html>

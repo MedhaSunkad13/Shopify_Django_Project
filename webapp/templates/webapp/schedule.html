@@ -1,0 +1,25 @@
+{% extends 'webapp/root.html'%}
+
+{%block title%}Select Schedule Type{%endblock%}
+
+{% block content %}
+
+<table>
+    <form action="{% url 'select_schedule' %}" method="POST">
+        {%csrf_token%}
+        <tr>
+            <td>Schedule Type:</td>
+            <td>
+                <select name="schedule" required>
+                    <option value="">--Select Schedule Type--</option>
+                    <option value="Full Time">Full Time</option>
+                    <option value="Part Time">Part Time</option>
+                </select>
+            </td>
+            <tr>
+                <td><input type="submit" value="submit"/></td>
+            </tr>
+        </tr>
+    </form>
+</table>
+{%endblock%}

@@ -1,0 +1,68 @@
+{%extends 'store/base.html'%}
+{%block title%}View Cart{%endblock%}
+
+{%load static%}
+
+{%block content%}
+
+<div class="container mt-5">
+    <h3 class="text-center mb-4">Shopping Cart</h3>
+    <div class="row justify-content-center">
+        <div class="table-responsive">
+            <table class="table table-sm table-secondary table-bordered border-dark">
+                <thead class="table-primary table-bordered border-dark">
+                    <tr>
+                        <th scope="col">Customer Id</th>
+                         <th scope="col">Customer Name</th>
+                        <th scope="col">Product Code</th>
+                        <th scope="col">Product Name</th>
+                        <th scope="col">Quantity</th>
+                        <th scope="col">Price</th>
+                        <th scope="col">Amount</th>
+                        <th scope="col">Action</th>
+                        <th scope="col"></th>
+                    </tr>
+                </thead>
+
+                {%for c in cart%}
+                <tbody>
+                    <tr>
+                        <td>{{c.customer_id.customer_id}}</td>
+                        <td>{{c.customer_id.name}}</td>
+                        <td>{{c.productCode.productCode}}</td>
+                        <td>{{c.productCode.productName}}</td>
+                        <td>{{c.qty}}</td>
+                        <td>{{c.price}}</td>
+                        <td>{{c.amount}}</td>
+                        <td class="text-center">
+                            <form action="{% url 'save_orders' %}" method="POST">
+                                {%csrf_token%}
+
+                                <input type="hidden" name="cart_id" value="{{c.id}}">
+                                <button type="submit"class="btn btn-success">Proceed
+                                    to Checkout</a>
+                            </form>
+                        </td>
+                        <td class="text-center">
+                            <form action="{%url 'remove_from_cart' %}" method="POST">
+                                {%csrf_token%}
+                                <input type="hidden" name="cart_id" value="{{c.id}}" />
+                                <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i> Remove from Cart</button>
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+                {%endfor%}
+            </table>
+            <div>
+                <h5 class="text-end">Total Amount = {{total}}</h5>
+            </div>
+            <div class="d-flex justify-content-between mt-5">
+                <a href="{%url 'customer_dashboard'%}" class="btn btn-outline-dark">Continue Shopping</a>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{%endblock%}

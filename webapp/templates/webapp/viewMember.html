@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membership</title>
+</head>
+<body>
+    <table border="1">
+        <tr>
+            <td>Member Code</td>
+            <td>Name</td>
+            <td>Gender</td>
+            <td>Email</td>
+            <td>Membership Date</td>
+        </tr>
+
+        {%for m in members%}
+        <tr>
+            <td>{{m.memberCode}}</td>
+            <td>{{m.name}}</td>
+            <td>{{m.gender}}</td>
+            <td>{{m.email}}</td>
+            <td>{{m.membership_date}}</td>
+        </tr>
+        {%endfor%}
+    </table>
+</body>
+</html>

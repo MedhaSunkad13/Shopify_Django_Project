@@ -1,0 +1,27 @@
+{%extends 'store/base.html'%}
+{%block title%}Dashboard{%endblock%}
+{%load static%}
+
+{%block content%}
+    <div class="container mt-5">
+        <h3 class="text-center mb-4">Browse Categories</h3>
+        <div class="row g-4">
+            {%for item in category_cards%}
+            <div class="col-lg-3 col-md-4 col-sm-6">
+                <div class="card h-100 shadow">
+                    {%if item.image%}
+                      <img src="{{item.image}}" alt="image" class="card-img-top img-fluid" style="height: 180px; object-fit: contain;"/>
+                    {%else%}
+                      <img src="{%static 'images/noimage.png' %}" class="card-img-top" alt="Image" height="190" />
+                    {%endif%}
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title">{{item.category}}</h5>
+                        <a href="{%url 'showselectedproducts' item.category%}" class="btn btn-success">Check All Products</a>
+                    </div>
+                </div>
+            </div>
+            {%endfor%}
+        </div>
+    </div>
+{%endblock%}

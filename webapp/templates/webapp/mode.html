@@ -1,0 +1,26 @@
+{% extends 'webapp/root.html'%}
+
+{%block title%}Select Mode{%endblock%}
+
+{% block content %}
+
+<table>
+    <form method="POST" action="{% url 'select_mode' %}">
+        {%csrf_token%}
+        <tr>
+            <td>Select Mode</td>
+            <td>
+                <select name="mode" required>
+                    <option value="">--Select Mode--</option>
+                    <option value="Offline">Offline</option>
+                    <option value="Online">Online</option>
+                </select>
+            </td>
+
+            <tr>
+                <td><input type="submit" value="submit"></td>
+            </tr>
+        </tr>
+    </form>
+</table>
+{%endblock%}

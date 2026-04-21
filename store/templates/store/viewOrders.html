@@ -1,0 +1,55 @@
+{%extends 'store/base.html'%}
+{%block title%}Customer Orders{%endblock%}
+
+{%load static%}
+{%block content%}
+
+<div class="container-fluid mt-5">
+    <h3 class="text-center mb-4">Order History</h3>
+    <div class="row justify-content-center">
+        <div class="table-responsive">
+            <table class="table table-sm table-secondary table-bordered border-dark">
+                <thead class="table-primary table-bordered border-dark">
+                    <tr>
+                        <th scope="col">Order Id</th>
+                        <th scope="col">Customer Id</th>
+                        <th scope="col">Order Date</th>
+                        <th scope="col">Total Items</th>
+                        <th scope="col">Total Amount</th>
+                        <th scope="col">Shipping Charges</th>
+                        <th scope="col">Grand Total</th>
+                        <th scope="col">Order Status</th>
+                        <th scope="col">Payment Status</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {%for o in orders%}
+                    <tr>
+                        <td>{{o.order_id}}</td>
+                        <td>{{o.customer_id.customer_id}}</td>
+                        <td>{{o.order_date}}</td>
+                        <td>{{o.total_items}}</td>
+                        <td>{{o.total_amt}}</td>
+                        <td>{{o.shipping_charges}}</td>
+                        <td>{{o.grand_total}}</td>
+                        <td>{{o.order_status}}</td>
+                        <td>{% if o.order_status != "Cancelled" %}
+                                {{o.payment_status}} 
+                            {%endif%}
+                        </td>
+                        <td class="text-center">
+                            <a href="{% url 'viewOrderDetails' o.order_id %}" class="btn btn-primary btn-sm">
+                                View Details
+                            </a>
+                        </td>
+                    </tr>
+                    {%endfor%}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{%endblock%}

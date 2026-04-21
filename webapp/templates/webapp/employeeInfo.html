@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Information</title>
+</head>
+<body>
+    <form method="POST" action="/webapp/processEmpInfo/">
+        {%csrf_token%}
+        <table>
+            <tr>
+                <td>EmpId</td>
+                <td><input type="text" name="id" required autofocus></td>
+            </tr>
+
+            <tr>
+                <td>EmpName</td>
+                <td><input type="text" name="name" required></td>
+            </tr>
+
+            <tr>
+                <td>Salary</td>
+                <td><input type="number" name="sal" required></td>
+            </tr>
+
+            <tr>
+                <td><input type="submit"></td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>

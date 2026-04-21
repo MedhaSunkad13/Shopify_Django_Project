@@ -1,0 +1,26 @@
+{% extends 'webapp/main.html' %} {%block title%}Transaction Details{%endblock%}
+{%block content%}
+<h1>Transaction Details</h1>
+<table border="1" style="color: white; border-color: black; border-width: 5px;">
+  <tr>
+    <th>Transaction Id</th>
+    <th>Account No</th>
+    <th>Debit</th>
+    <th>Credit</th>
+    <th>Transaction Date</th>
+    <th>Transaction Mode</th>
+    <th>Balance</th>
+  </tr>
+  {%for t in transactions%}
+  <tr>
+    <td>{{t.transaction_id}}</td>
+    <td>{{t.acc_no.acc_Id}}</td>
+    <td>{{t.debit}}</td>
+    <td>{{t.credit}}</td>
+    <td>{{t.transaction_date}}</td>
+    <td>{{t.transaction_mode}}</td>
+    <td>{{t.balance}}</td>
+  </tr>
+  {%endfor%}
+</table>
+{%endblock%}

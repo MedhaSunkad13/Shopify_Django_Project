@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Result</title>
+</head>
+<body>
+    <h2>Student Result</h2>
+    <table border="1">
+        <tr>
+            <th>RegNo</th>
+            <th>Name</th>
+            <th>Percentage</th>
+        </tr>
+        {%for s in context.students %}
+        <tr>
+            <td>{{ s.regNo }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.percentage }}%</td>
+        </tr>
+        {% endfor %}
+</body>
+</html>

@@ -1,0 +1,30 @@
+    {%extends 'webapp/main.html'%}
+    {%block title%} Account Details{%endblock%}
+  <body>
+    {%block content%}
+    <h1>Details of Account</h1>
+    <table border="1" style="color: white; border-color: black; border-width: 5px;">
+      <tr>
+        <th>Account ID</th>
+        <th>Customer ID</th>
+        <th>AccType</th>
+        <th>Balance</th>
+        <th>Date Opened</th>
+        <th>Status</th>
+      </tr>
+      {% for account in accounts %}
+      <tr>
+      <td>{{ account.acc_Id }}</td>
+      <td>{{account.customer.cust_id}}</td>
+      <td>{{account.accType}}</td>
+      <td>{{account.balance}}</td>
+      <td>{{account.date_opened}}</td>
+      <td>{{account.status}}</td>
+      {%if account.status != 'CLOSED'%}
+        <td><a href="{%url 'closeAccount' account.acc_Id%}">Close</a></td>
+      {%endif%}
+      </tr>
+      {%endfor%}
+    </table>
+    {%endblock%}
+  </body>

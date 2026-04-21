@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Page</title>
+  </head>
+  <body>
+    <table>
+      <form method="POST" action="{% url 'processLogin' %}">
+        {%csrf_token%}
+        <tr>
+          <td>Email</td>
+          <td><input type="email" name="email" /></td>
+        </tr>
+
+        <tr>
+          <td>Password:</td>
+          <td><input type="password" name="pswd" /></td>
+        </tr>
+
+        <tr>
+          <td><input type="submit" /></td>
+        </tr>
+      </form>
+    </table>
+  </body>
+</html>

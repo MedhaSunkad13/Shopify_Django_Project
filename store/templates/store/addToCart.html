@@ -1,0 +1,33 @@
+{%extends 'store/base.html' %}
+{%block title%}Add to Cart{%endblock%}
+
+{%load static%}
+{%block content%}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <img src="{{product.product_img.url}}" alt="Image" class="card-img-top img-fluid" style="height: 200px; object-fit: contain;">
+
+                <div class="card-body text-center">
+                    <h4>{{product.productName}}</h4>
+                    <p>Price: ₹{{product.price}}</p>
+                    <p>Available Stock: {{product.stock}}</p>
+
+                    <form action="{% url 'add_to_cart_save' %}" method="POST">
+                        {%csrf_token%}
+                        <input type="hidden" name="pid" value="{{ product.productCode }}" class="form-control"/>
+                        <div class="mb-3">
+                            <label class="form-label">Quantity</label>
+                            <input type="number" name="qty" class="form-control text-center" value="1" min="1" max="{{product.stock}}"/>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-success"><i class="fa-solid fa-cart-arrow-down"></i> Add to Cart</button>
+                        <a href="{%url 'showselectedproducts' product.category %}" class="btn btn-secondary ms-2"> <i class="fa-solid fa-ban"></i> Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{%endblock%}

@@ -1,0 +1,28 @@
+{%extends 'webapp/main.html' %}
+    {%block title%}Loan Transaction{%endblock%}
+<body>
+    {%block content%}
+    <h1>Loan Transaction Details</h1>
+    <table border="1" style="color: white; border-color: black; border-width: 5px;">
+        <tr>
+            <th>Transaction Id</th>
+            <th>Loan Acc No.</th>
+            <th>Repayment Amount</th>
+            <th>Payment Mode</th>
+            <th>Transaction Date</th>
+            <th>Balance</th>
+        </tr>
+        {% for lt in loan_transactions %}
+        <tr>
+            <td>{{lt.transactionID}}</td>
+            <!-- From loan table and from LoanTransaction table -->
+            <td>{{lt.loanAcc_No.loan_acc_no}}</td> 
+            <td>{{lt.Credit}}</td>
+            <td>{{lt.payment_mode}}</td>
+            <td>{{lt.transactionDate}}</td>
+            <td>{{lt.bal}}</td>
+        </tr>
+        {% endfor %}
+
+    {%endblock%}
+</body>

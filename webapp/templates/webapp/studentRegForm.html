@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration</title>
+  </head>
+  <body>
+    <table>
+      <h1>Student Registration Form</h1>
+      <form action="{% url 'studentSuccess' %}" method="POST">
+        {%csrf_token%}
+        <tr>
+          <td>Name:</td>
+          <td><input type="text" name="name" required autofocus /></td>
+        </tr>
+        <tr>
+          <td>Email:</td>
+          <td><input type="email" name="email" required /></td>
+        </tr>
+        <tr>
+          <td>Gender:</td>
+          <td>
+            <input type="radio" name="gender" value="male" required />Male
+          </td>
+          <td>
+            <input type="radio" name="gender" value="female" required />Female
+          </td>
+        </tr>
+        <tr>
+          <td>Branch:</td>
+          <td>
+            <select name="branch" required>
+              <option value="">--Select Branch--</option>
+              <option value="CSE">CSE</option>
+              <option value="ECE">ECE</option>
+              <option value="EEE">EEE</option>
+              <option value="Mechanical">Mechanical</option>
+              <option value="Civil">Civil</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td>Need Hostel?</td>
+          <td><input type="checkbox" name="hostel" /></td>
+        </tr>
+        <tr>
+          <td><input type="submit" /></td>
+        </tr>
+      </form>
+    </table>
+    <!-- {% block content %} {% endblock %} -->
+  </body>
+</html>

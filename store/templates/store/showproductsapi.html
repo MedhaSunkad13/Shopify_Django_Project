@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+</head>
+
+<body>
+    <h2>Product List</h2>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Image</th>
+        </tr>
+
+        {%for p in products%}
+        <tr>
+            <td>{{p.productCode}}</td>
+            <td>{{p.productName}}</td>
+            <td>{{p.price}}</td>
+            <td>
+                <img src="{{p.product_img.url}}" alt="{{p.productName}}"
+                    width="100" />
+            </td>
+        </tr>
+        {%endfor%}
+    </table>
+</body>
+
+</html>

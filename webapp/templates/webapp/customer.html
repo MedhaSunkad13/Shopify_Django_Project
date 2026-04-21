@@ -1,0 +1,53 @@
+{% extends 'webapp/main.html' %} {% block title %}Register Customer{%endblock%} {% block content %}
+<h1>Enter Customer Details</h1>
+
+<form action="{% url 'saveCustomer' %}" method="POST">
+  {% csrf_token %}
+  <table
+    border="1"
+    style="color: white; border-color: black; border-width: 5px"
+  >
+    <tr>
+      <td>Customer Name:</td>
+      <td>
+        <input type="text" name="fullName" required autofocus />
+      </td>
+    </tr>
+
+    <tr>
+      <td>Email:</td>
+      <td>
+        <input type="email" name="email" required />
+      </td>
+    </tr>
+
+    <tr>
+      <td>City:</td>
+      <td>
+        <input type="text" name="city" required />
+      </td>
+    </tr>
+
+    <tr>
+      <td>Country:</td>
+      <td>
+        <input type="text" name="country" required />
+      </td>
+    </tr>
+
+    <tr>
+      <td>Phone No:</td>
+      <td>
+        <input type="text" name="phone" required />
+      </td>
+    </tr>
+
+    <tr>
+      <td colspan="2" align="center">
+        <input type="submit" value="Register Customer" />
+      </td>
+    </tr>
+  </table>
+</form>
+
+{% endblock %}

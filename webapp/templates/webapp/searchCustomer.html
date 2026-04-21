@@ -1,0 +1,39 @@
+{%extends 'webapp/main.html'%} {%block title%}Searching Customer{%endblock%}
+
+<body>
+  {%block content%}
+  <h1>Customer Details</h1>
+  <form action="{% url 'searchCustomer' %}" method="GET">
+    {%csrf_token%}
+    Enter Customer id:
+    <input type="number" name="query" required/>
+    <input type="submit" value="Search" />
+  </form>
+  {% if customers%}
+  <h3>Search result for id "{{query}}"</h3>
+
+  <table border="1" style="color: white; border-color: black; border-width: 5px;">
+    <tr>
+      <th>Customer id</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>City</th>
+      <th>Country</th>
+      <th>Phone No.</th>
+      <th>Date</th>
+    </tr>
+    {%for c in customers%}
+    <tr>
+        <td>{{c.cust_id}}</td>
+        <td>{{c.fullName}}</td>
+        <td>{{c.email}}</td>
+        <td>{{c.city}}</td>
+        <td>{{c.country}}</td>
+        <td>{{c.phone}}</td>
+        <td>{{c.date}}</td>
+    </tr>
+    {%endfor%}
+  </table>
+  {%endif%}
+  {%endblock%}
+</body>

@@ -1,0 +1,40 @@
+{% extends 'webapp/main.html' %}
+{%block title%}Create Account{%endblock%}
+{% block content %}
+<h1>Account Details</h1>
+<form action="{% url 'saveAccount'%}" method="POST">
+  {%csrf_token%}
+  <table border="1" style="color: white; border-color: black; border-width: 5px;">
+    <tr>
+      <td>Customer Id:</td>
+      <td>
+        <select name="cust_no" required>
+          <option value="">Select Customer ID</option>
+          {% for c in customers %}
+          <option value="{{ c.cust_id }}">{{ c.cust_id }}</option>
+          {% endfor %}
+        </select>
+      </td>
+    </tr>
+    <tr>
+      <td>Account Type:</td>
+      <td>
+        <input type="radio" name="accType" value="SAVINGS" required />
+        SAVINGS
+        <input type="radio" name="accType" value="CURRENT" /> CURRENT
+      </td>
+    </tr>
+
+    <!-- <tr>
+      <td>Status:</td>
+      <td>
+        <input type="radio" name="status" value="ACTIVE" required /> ACTIVE
+        <input type="radio" name="status" value="CLOSED" /> CLOSED
+      </td>
+    </tr> -->
+    <tr>
+      <td colspan="2" align="center"><input type="submit" value="Create" /></td>
+    </tr>
+  </table>
+</form>
+{% endblock %}

@@ -1,0 +1,45 @@
+{%extends 'store/base.html'%}
+{%block title%}Admin Login Page{%endblock%}
+
+{%load static%}
+{%block content%}
+<div class="text-center">
+    {%for message in messages%}
+    <p style="color: red;">{{message}}</p>
+    {%endfor%}
+</div>
+
+<div class="container-fluid mt-5">
+    <div class="row justify-content-center">
+        <div class="col col-md-6">
+            <div class="card-shadow sm">
+                <div class="card-header text-center">
+                    <h3>Admin Login</h3>
+                </div>
+                <div class="card-body">
+                    <form action="#" method="POST">
+                        {%csrf_token%}
+                        <div class="d-grid mb-3">
+                            <label for="user" class="form-label"><i
+                                    class="fa-solid fa-circle-user"></i>Username:</label>
+                            <input type="text" name="username" id="user" placeholder="Enter your username"
+                                class="form-control" required autofocus />
+                        </div>
+
+                        <div class="d-grid mb-3">
+                            <label for="pswd" class="form-label"><i class="fa-solid fa-lock"></i> Password:</label>
+                            <input type="password" name="password" id="pswd" placeholder="Enter your password"
+                                class="form-control" required/>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Login</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{%endblock%}

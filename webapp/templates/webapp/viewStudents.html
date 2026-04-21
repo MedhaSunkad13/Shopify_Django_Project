@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Students Details</title>
+  </head>
+  <body>
+    <h1>Student Details</h1>
+    <table border="1">
+      <th>RegNo</th>
+      <th>Name</th>
+      <th>Modify</th>
+      <th>Delete</th>
+      <!-- <th>Course</th>
+      <th>Email</th>
+      <th>Phone</th> -->
+
+      {% for student in students %}
+      <tr>
+        <td>
+          <a
+            href="{%url 'getStudentDetails' student.regNo student.name student.course student.email student.phone %}"
+          >{{ student.regNo }}</a>
+        </td>
+        <td>{{ student.name }}</td>
+        <td><a href="{%url 'editStudent' student.regNo%}">Edit</a></td>
+        <td><a href="{%url 'deleteStudent' student.regNo%}">Delete</a></td>
+        <!-- <td>{{ student.course }}</td> -->
+        <!-- <td>{{ student.email }}</td> -->
+        <!-- <td>{{ student.phone }}</td> -->
+      </tr>
+      {% endfor %}
+    </table>
+  </body>
+</html>
