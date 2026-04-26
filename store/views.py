@@ -10,7 +10,7 @@ from django.db.models import Sum
 from datetime import datetime
 from django.template.loader import get_template
 from xhtml2pdf import pisa
-from io import BytesIO
+# from io import BytesIO
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from .serializers import ProductSerializer
@@ -57,7 +57,7 @@ def login_view(request):
         if user is not None:
             login(request, user)
             #Redirect to home/dashboard after logging in
-            return redirect('admin_dashboard')
+            return redirect('customer_dashboard')
         else:
             return render(request, 'store/loginForm.html', {'error' : "Invalid username or password"})
 

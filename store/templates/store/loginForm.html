@@ -30,11 +30,11 @@
                         <form action="{% url 'login_view' %}" method="POST" class="row g-3 needs-validation" novalidate>
                             {% csrf_token %}
 
-                            <div class="mb-3">
+                            <div>
                                 <label for="username" class="form-label"><i class="fa-solid fa-circle-user"></i>
                                     Username</label>
                                 <input type="text" name="username" id="username" placeholder="Enter your username"
-                                    class="form-control autofocus">
+                                    class="form-control" autofocus>
                                 <div class="valid-feedback">
                                     Looks good!
                                 </div>
